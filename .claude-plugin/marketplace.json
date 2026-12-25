@@ -1,0 +1,15 @@
+{
+  "name": "ormus-explore",
+  "description": "One plugin: the smart-explore skill for Claude Code.",
+  "owner": {
+    "name": "Ormus.Solutions",
+    "url": "https://github.com/Ormus-Solutions"
+  },
+  "plugins": [
+    {
+      "name": "ormus-explore",
+      "source": "./",
+      "description": "Token-optimized structural code search using tree-sitter AST parsing. 4-8x savings vs Read."
+    }
+  ]
+}

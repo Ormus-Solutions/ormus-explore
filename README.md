@@ -30,6 +30,8 @@
 
 > **Token-optimized structural code search for Claude Code. Stop reading whole files — get the map first.**
 
+Install it with one line: see [Install](#install).
+
 A Claude Code skill that swaps the default `Read → Grep → Glob` exploration cycle for AST-based structural search powered by tree-sitter MCP. Save 4-8x tokens on file understanding and 11-18x on codebase-wide exploration.
 
 ## Why
@@ -40,32 +42,50 @@ The default Claude Code workflow for understanding code is read-and-narrow: glob
 
 ## Install
 
-This skill depends on the **tree-sitter MCP server** for AST parsing. Install both:
-
-### 1. Install the tree-sitter MCP server
+One line, from your shell (Claude Code 2.1.275 or later). It adds this repo as a plugin marketplace and installs its one plugin:
 
 ```bash
-# One-time setup — installs Claude Code's tree-sitter MCP
-claude mcp add tree-sitter
+claude plugin install ormus-explore --marketplace Ormus-Solutions/ormus-explore
 ```
 
-(Or the equivalent invocation for your tree-sitter MCP package — check the [tree-sitter MCP docs](https://github.com/modelcontextprotocol) for the canonical install command at the time you read this.)
-
-The MCP must expose three tools: `smart_search`, `smart_outline`, `smart_unfold`. Without those tools available, this skill has nothing to call.
-
-### 2. Install the skill
+On an older Claude Code, the same in two steps:
 
 ```bash
-git clone https://github.com/HermeticOrmus/ormus-explore ~/.claude/skills/smart-explore
+claude plugin marketplace add Ormus-Solutions/ormus-explore
+claude plugin install ormus-explore@ormus-explore
 ```
 
-Or as a Claude Code plugin:
+Check what it loaded:
 
 ```bash
-claude plugin marketplace add HermeticOrmus/ormus-explore
+claude plugin details ormus-explore
 ```
 
-Restart Claude Code so the skill registry picks it up. Verify with `claude mcp list` — `tree-sitter` should be present.
+The `Component inventory` reads `Skills (1)  smart-explore`. Installed as a plugin, the skill is `/ormus-explore:smart-explore`.
+
+With the `skills` CLI of the open agent skills ecosystem ([skills.sh](https://skills.sh/docs)), which copies the skill into your agent's skills folder as `/smart-explore`:
+
+```bash
+npx skills add Ormus-Solutions/ormus-explore
+```
+
+### Manual fallback
+
+Clone the repo as a personal skill:
+
+```bash
+git clone https://github.com/Ormus-Solutions/ormus-explore ~/.claude/skills/smart-explore
+```
+
+Restart Claude Code so the skill registry picks it up.
+
+### The MCP server it needs
+
+This skill depends on a **tree-sitter MCP server** for AST parsing. This repo ships the skill, not the server. The server must expose three tools: `smart_search`, `smart_outline`, `smart_unfold`. Without those tools available, this skill has nothing to call. List the servers you have with:
+
+```bash
+claude mcp list
+```
 
 ## Usage
 
