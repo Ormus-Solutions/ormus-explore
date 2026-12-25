@@ -2,13 +2,13 @@
   "name": "ormus-explore",
   "version": "1.0.0",
   "description": "Token-optimized structural code search using tree-sitter AST parsing. 4-8x savings vs Read.",
-  "author": "Diego Bodart / Ormus.Solutions",
+  "author": {
+    "name": "Ormus.Solutions",
+    "url": "https://github.com/Ormus-Solutions"
+  },
   "license": "MIT",
   "homepage": "https://github.com/HermeticOrmus/ormus-explore",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/HermeticOrmus/ormus-explore.git"
-  },
+  "repository": "https://github.com/Ormus-Solutions/ormus-explore",
   "keywords": [
     "claude-code",
     "claude",
@@ -20,13 +20,9 @@
     "tree-sitter",
     "ormus"
   ],
-  "skills": [
-    {
-      "name": "smart-explore",
-      "path": "SKILL.md"
+  "metadata": {
+    "requires": {
+      "mcp": ["tree-sitter"]
     }
-  ],
-  "requires": {
-    "mcp": ["tree-sitter"]
   }
 }
