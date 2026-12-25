@@ -42,7 +42,7 @@ The default Claude Code workflow for understanding code is read-and-narrow: glob
 
 ## Install
 
-One line, from your shell (Claude Code 2.1.275 or later). It adds this repo as a plugin marketplace and installs its one plugin:
+One line, from your shell (Claude Code 2.1.292 or later). It adds this repo as a plugin marketplace and installs its one plugin:
 
 ```bash
 claude plugin install ormus-explore --marketplace Ormus-Solutions/ormus-explore
